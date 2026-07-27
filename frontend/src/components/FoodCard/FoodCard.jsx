@@ -1,4 +1,9 @@
+import { useCart } from "../../context/CartContext";
+
 function FoodCard({ food }) {
+
+  const { addToCart } = useCart();
+
   return (
     <div className="col-md-3 mb-4">
       <div className="card h-100 shadow">
@@ -16,7 +21,10 @@ function FoodCard({ food }) {
 
           <h6 className="text-success">₹{food.price}</h6>
 
-          <button className="btn btn-danger w-100">
+          <button
+            className="btn btn-danger w-100"
+            onClick={() => addToCart(food)}
+          >
             Add To Cart
           </button>
 
@@ -27,4 +35,4 @@ function FoodCard({ food }) {
   );
 }
 
-export default FoodCard;
+export default FoodCard; 

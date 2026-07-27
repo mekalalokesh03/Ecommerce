@@ -1,6 +1,13 @@
-import AppRoutes from "./routes/AppRoutes.jsx";
+import Navbar from "./components/Navbar/Navbar";
+import AppRoutes from "./routes/AppRoutes";
+
 function App() {
-  return <AppRoutes />;
+  return (
+    <>
+      <Navbar />
+      <AppRoutes />
+    </>
+  );
 }
 
 export default App;

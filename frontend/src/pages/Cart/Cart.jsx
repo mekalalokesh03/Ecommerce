@@ -1,58 +1,54 @@
+import { useCart } from "../../context/CartContext";
 import { Link } from "react-router-dom";
 
 function Cart() {
-  const cartItems = [
-    {
-      id: 1,
-      name: "Chicken Biryani",
-      price: 250,
-      quantity: 2,
-      image:
-        "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500",
-    },
-    {
-      id: 2,
-      name: "Butter Chicken",
-      price: 280,
-      quantity: 1,
-      image:
-        "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500",
-    },
-  ];
+
+  const {
+    cartItems,
+    removeFromCart,
+    increaseQuantity,
+    decreaseQuantity,
+  } = useCart();
 
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
+  if (cartItems.length === 0) {
+    return (
+      <div className="container mt-5 text-center">
+        <h2>Your Cart is Empty</h2>
+      </div>
+    );
+  }
+
   return (
     <div className="container my-5">
 
-      <h2 className="text-center mb-4">
+      <h2 className="mb-4">
         🛒 My Cart
       </h2>
 
       {cartItems.map((item) => (
+
         <div className="card mb-3 shadow" key={item.id}>
 
-          <div className="row g-0">
+          <div className="card-body">
 
-            <div className="col-md-3">
-              <img
-                src={item.image}
-                alt={item.name}
-                className="img-fluid rounded-start"
-                style={{
-                  height: "180px",
-                  width: "100%",
-                  objectFit: "cover",
-                }}
-              />
-            </div>
+            <div className="row align-items-center">
 
-            <div className="col-md-9">
+              <div className="col-md-2">
 
-              <div className="card-body">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="img-fluid rounded"
+                />
+
+              </div>
+
+              <div className="col-md-4">
 
                 <h4>{item.name}</h4>
 
@@ -60,11 +56,34 @@ function Cart() {
                   ₹{item.price}
                 </h5>
 
-                <p>
-                  Quantity : {item.quantity}
-                </p>
+              </div>
 
-                <button className="btn btn-danger">
+              <div className="col-md-3">
+
+                <button
+                  className="btn btn-secondary me-2"
+                  onClick={() => decreaseQuantity(item.id)}
+                >
+                  -
+                </button>
+
+                {item.quantity}
+
+                <button
+                  className="btn btn-secondary ms-2"
+                  onClick={() => increaseQuantity(item.id)}
+                >
+                  +
+                </button>
+
+              </div>
+
+              <div className="col-md-3">
+
+                <button
+                  className="btn btn-danger"
+                  onClick={() => removeFromCart(item.id)}
+                >
                   Remove
                 </button>
 
@@ -75,9 +94,10 @@ function Cart() {
           </div>
 
         </div>
+
       ))}
 
-      <div className="card shadow p-4">
+      <div className="card p-4">
 
         <h3>Total : ₹{total}</h3>
 
@@ -85,7 +105,7 @@ function Cart() {
           to="/orders"
           className="btn btn-success mt-3"
         >
-          Proceed To Checkout
+          Checkout
         </Link>
 
       </div>
